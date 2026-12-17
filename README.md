@@ -1,39 +1,31 @@
-# ODC Common Utilities
+# ODCCommonUtilities – Version 1.0.0
 
-Reusable JSON and common utility functions for OutSystems Developer Cloud (ODC), implemented with C# and the OutSystems External Libraries SDK.
+## Initial Release
 
-## Projects
-- `ODCCommonUtilities.External`: ODC external library implementation.
-- `ODCCommonUtilities.Tests`: unit tests for the engine and public methods.
+Initial release of ODCCommonUtilities, a reusable enterprise utility library for OutSystems Developer Cloud (ODC), developed using C# and .NET 10.
 
-## JSON path convention
-Navigation and transformation actions use RFC 6901 JSON Pointer, not JSONPath.
-Examples:
-- `/customer/name`
-- `/orders/0/id`
-- `/a~1b` addresses a property named `a/b`.
+### Features
+- JSON validation, formatting and minification.
+- JSON Pointer-based property navigation.
+- JSON property existence and type checking.
+- JSON comparison and structural difference detection.
+- JSON object merging and property manipulation.
+- JSON string escaping and unescaping.
+- Reusable string, number and date utilities.
+- Collection and logical utility operations.
 
-The empty pointer addresses the root document for `GetJSONProperty` and `SetJSONProperty`. Removing the root is not supported.
+### Improvements
+- Added a custom ODCCommonUtilities library icon.
+- Improved library identification and presentation in ODC.
+- Organized utility functionality into modular C# components.
+- Integrated with the OutSystems External Libraries SDK.
 
-## Merge policy
-`MergeJSON` recursively merges objects. The second document takes precedence for conflicting scalar values and replaces arrays.
+### Technical Details
+- Built with .NET 10.
+- Uses System.Text.Json for JSON processing.
+- Designed for reuse across ODC applications.
+- Includes xUnit unit test coverage.
 
-## Build
-Install the .NET 10 SDK, then run:
-```powershell
-dotnet restore
-dotnet build -c Release
-dotnet test -c Release
-```
-
-## ODC packaging
-Follow the current OutSystems External Libraries SDK documentation. Publish the external project and ZIP the contents of its publish directory at the ZIP root. Upload the ZIP to ODC Portal, create/publish the external library, test it in a consumer app, and release it.
-
-## Important release checklist
-- Confirm the SDK package version supported by your tenant.
-- Test on the ODC external logic runtime.
-- Review payload and execution limits.
-- Decide and document duplicate JSON property handling.
-- Add authorization/business validation in the consuming application; this library does not provide application authorization.
-- Review license obligations for all dependencies.
-- Keep source code in version control.
+### Notes
+- Initial release for the OutSystems Developer Cloud platform.
+- Additional utility capabilities and enhancements are planned for future releases.
